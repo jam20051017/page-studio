@@ -4,6 +4,8 @@
 [![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-zero%20deps-f7df1e.svg)]()
 [![Live Demo](https://img.shields.io/badge/demo-open%20in%20browser-ff5c00.svg)](https://jam20051017.github.io/page-studio/)
 
+> **EN:** A zero-dependency visual HTML editor: drop in a page / folder / zip, edit text and images like a document, export clean HTML. Runs fully in your browser.
+
 一个不用安装、双击就能用的网页编辑器。把网页文件、整个文件夹或 `.zip` 压缩包拖进来，像改文档一样改文字和图片，再导出为干净的 HTML。
 
 纯前端、零依赖、零构建步骤，所有处理都在本机浏览器完成，不联网也不上传文件。推荐 Chrome / Edge。
