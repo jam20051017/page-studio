@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>页面工坊 · HTML 可视化编辑器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== 顶栏 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h13l3 3v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          <path d="M8 10h8M8 14h5"/>
+        </svg>
+      </span>
+      <span class="brand-name">页面工坊</span>
+    </div>
+
+    <div class="file-chip" id="fileChip">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M13 2v7h7"/>
+      </svg>
+      <span id="fileName">未导入文件</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="btn-group">
+      <button class="icon-btn" id="undoBtn" title="撤销 (Ctrl+Z)" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="redoBtn" title="重做 (Ctrl+Shift+Z)" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="seg" id="deviceSeg" title="预览宽度">
+      <button class="seg-btn active" data-device="desktop">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>桌面</span>
+      </button>
+      <button class="seg-btn" data-device="tablet">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        <span>平板</span>
+      </button>
+      <button class="seg-btn" data-device="mobile">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        <span>手机</span>
+      </button>
+    </div>
+
+    <button class="btn" id="previewBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+      <span id="previewLabel">预览</span>
+    </button>
+
+    <button class="btn primary" id="exportBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 20h16"/></svg>
+      <span>导出 HTML</span>
+    </button>
+  </header>
+
+  <!-- ===== 工作区 ===== -->
+  <div class="workspace">
+
+    <!-- 左：结构 -->
+    <aside class="sidebar">
+      <div class="side-block">
+        <div class="side-title">当前文档</div>
+        <div class="doc-card">
+          <div class="doc-name" id="docName">尚未导入</div>
+          <div class="doc-meta" id="docMeta">拖入 HTML 文件开始编辑</div>
+          <div class="doc-actions">
+            <button class="btn sm" id="reimportBtn">重新导入</button>
+            <button class="btn sm" id="otherPageBtn" hidden>换页面</button>
+            <button class="btn sm" id="exportBtn2">导出</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-block grow">
+        <div class="side-title">
+          <span>页面结构</span>
+          <span class="side-count" id="outlineCount"></span>
+        </div>
+        <div class="outline" id="outline"></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">插入元素</div>
+        <div class="insert-grid" id="insertGrid">
+          <button class="tile" data-insert="heading"><span class="tile-ico">H</span><span>标题</span></button>
+          <button class="tile" data-insert="paragraph"><span class="tile-ico">¶</span><span>正文</span></button>
+          <button class="tile" data-insert="image">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m4.5 18 4.5-4.5 3.5 3.5 3-2.5 4 3.5"/></svg>
+            <span>图片</span>
+          </button>
+          <button class="tile" data-insert="button"><span class="tile-ico">▭</span><span>按钮</span></button>
+          <button class="tile" data-insert="list"><span class="tile-ico">☰</span><span>列表</span></button>
+          <button class="tile" data-insert="divider"><span class="tile-ico">—</span><span>分割线</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中：画布 -->
+    <main class="canvas" id="canvas" data-empty="true">
+      <div class="paper" id="paper" data-device="desktop">
+        <div class="paper-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="addr" id="paperAddr">about:blank</span>
+          <span class="wbadge" id="paperW">—</span>
+        </div>
+        <iframe id="frame" class="frame" title="页面预览"></iframe>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-inner">
+          <div class="dz-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>
+            </svg>
+          </div>
+          <h2>把网页或整个文件夹拖到这里</h2>
+          <p>支持单个 .html、整个报告文件夹、.zip 压缩包。导入后改文字、换图片，改完导出新的网页</p>
+          <div class="dz-actions">
+            <button class="btn primary lg" id="pickBtn">选择文件</button>
+            <button class="btn lg" id="dirBtn">选择文件夹</button>
+            <button class="btn lg" id="sampleBtn">加载示例</button>
+            <button class="btn lg" id="pasteBtn">粘贴代码</button>
+          </div>
+          <div class="dz-hint">.html / .htm / .zip / 文件夹　·　图片与样式会一起带上，文件不会上传</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 右：属性 -->
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+</div>
+
+<!-- 悬浮工具条 -->
+<div class="ftoolbar" id="ftoolbar"></div>
+
+<!-- 模态框 -->
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">标题</h3>
+      <button class="icon-btn" id="modalClose" aria-label="关闭">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn" id="modalCancel">取消</button>
+      <button class="btn primary" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 拖拽蒙层 -->
+<div class="drag-overlay" id="dragOverlay">
+  <div class="drag-card">
+    <div class="drag-ico">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+    </div>
+    <strong>松开即可导入</strong>
+    <span>只接受 .html / .htm 文件</span>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".html,.htm,.zip,text/html,application/zip" hidden>
+<input type="file" id="dirInput" webkitdirectory directory multiple hidden>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

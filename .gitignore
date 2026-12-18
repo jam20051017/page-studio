@@ -1,0 +1,30 @@
+# ===== 依赖与虚拟环境 =====
+node_modules/
+__pycache__/
+*.py[cod]
+
+# ===== 压缩包（成品已放在 dist/） =====
+*.zip
+*.7z
+
+# ===== 日志与临时文件 =====
+*.log
+tmp/
+*.tmp
+
+# ===== 敏感信息 =====
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+
+# ===== 系统与编辑器 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.workbuddy/
+~$*
