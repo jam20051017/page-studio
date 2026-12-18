@@ -1,8 +1,18 @@
 # 页面工坊 · HTML 可视化编辑器
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-zero%20deps-f7df1e.svg)]()
+[![Live Demo](https://img.shields.io/badge/demo-open%20in%20browser-ff5c00.svg)](https://jam20051017.github.io/page-studio/)
+
 一个不用安装、双击就能用的网页编辑器。把网页文件、整个文件夹或 `.zip` 压缩包拖进来，像改文档一样改文字和图片，再导出为干净的 HTML。
 
 纯前端、零依赖、零构建步骤，所有处理都在本机浏览器完成，不联网也不上传文件。推荐 Chrome / Edge。
+
+## 在线体验
+
+👉 **https://jam20051017.github.io/page-studio/**
+
+打开后点「加载示例」即可试玩，或直接把自己的 HTML / 文件夹 / zip 拖进去。
 
 ## 功能
 
@@ -47,3 +57,12 @@ node build.mjs
 
 - 画布内容运行在 `#frame` iframe 内，拖入文件的 drag 事件会落在 iframe 文档上，父页面需显式接收并做 `preventDefault`，`dragover` 对非文件类型也必须 `preventDefault`，否则浏览器不会派发 `drop`。
 - 历史快照基于 `body.cloneNode()` 后剥离 `data-wb-*` 属性，避免选中标记进入历史导致撤销失效。
+
+
+---
+
+## ⭐ 支持这个项目
+
+如果它帮你省下了时间，欢迎点个 **Star**，也欢迎提 Issue 或 PR —— 这能让更多需要它的人看到。
+
+- License: [MIT](./LICENSE)
